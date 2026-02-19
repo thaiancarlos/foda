@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCENSÃO DO ECLIPSE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@900&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:#000;
+    font-family:'Cinzel', serif;
+}
+
+/* CAMERA */
+.camera{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:zoom 18s ease-in-out forwards;
+}
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.15);}
+}
+
+.shake{
+    animation:shake 0.4s;
+}
+@keyframes shake{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(-6px,4px)}
+    50%{transform:translate(6px,-4px)}
+    75%{transform:translate(-4px,6px)}
+    100%{transform:translate(0,0)}
+}
+
+/* LUA */
+.moon{
+    position:absolute;
+    bottom:220px;
+    width:600px;
+    height:600px;
+    border-radius:50%;
+    background:radial-gradient(circle,#aa0000,#550000,#220000 70%);
+    box-shadow:0 0 150px #aa0000;
+    opacity:0.8;
+    animation:pulse 6s infinite ease-in-out;
+}
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+}
+
+/* PERSONAGEM */
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:3;
+}
+.character{
+    width:240px;
+}
+.head{
+    width:180px;
+    height:180px;
+    background:linear-gradient(#111,#1a1a1a);
+    border-radius:50%;
+    margin:auto;
+    position:relative;
+}
+.eye{
+    width:20px;
+    height:20px;
+    background:#ff0000;
+    border-radius:50%;
+    position:absolute;
+    top:70px;
+    box-shadow:0 0 40px #ff0000;
+}
+.eye.left{left:45px;}
+.eye.right{right:45px;}
+
+.mouth{
+    width:60px;
+    height:5px;
+    background:#550000;
+    position:absolute;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+    transition:0.1s;
+}
+.talking{ height:35px !important; }
+
+/* TEXTO */
+.trailer-text{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    top:15%;
+    font-size:28px;
+    color:#fff;
+    letter-spacing:2px;
+    opacity:0;
+    transition:opacity 1s;
+    z-index:5;
+}
+
+/* LOGO */
+.logo{
+    position:absolute;
+    bottom:20%;
+    width:100%;
+    text-align:center;
+    font-size:60px;
+    color:#ff3300;
+    opacity:0;
+    text-shadow:0 0 20px #ff0000, 0 0 40px #ff0000;
+    transition:opacity 3s;
+    z-index:6;
+}
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+}
+</style>
+</head>
+<body>
+
+<div class="camera" id="camera">
+
+<canvas id="effects"></canvas>
+<div class="moon"></div>
+
+<div class="container">
+    <div class="character">
+        <div class="head">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth" id="mouth"></div>
+        </div>
+    </div>
+</div>
+
+<div class="trailer-text" id="trailerText"></div>
+<div class="logo" id="logo">ASCENSÃO DO ECLIPSE</div>
+
+</div>
+
+<script>
+const canvas=document.getElementById("effects");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+/* ===== FOGO VERMELHO REATIVO ===== */
+let intensity=1;
+let flames=[];
+
+for(let i=0;i<100;i++){
+    flames.push({
+        x:Math.random()*canvas.width,
+        y:canvas.height,
+        size:5+Math.random()*15,
+        speed:1+Math.random()*2
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    flames.forEach(f=>{
+        ctx.beginPath();
+        let gradient=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.size*intensity);
+        gradient.addColorStop(0,"rgba(255,50,0,0.9)");
+        gradient.addColorStop(1,"rgba(120,0,0,0)");
+        ctx.fillStyle=gradient;
+        ctx.arc(f.x,f.y,f.size*intensity,0,Math.PI*2);
+        ctx.fill();
+
+        f.y-=f.speed*intensity;
+        if(f.y<canvas.height-250){
+            f.y=canvas.height;
+            f.x=Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+/* ===== RELÂMPAGO ===== */
+function lightning(){
+    ctx.strokeStyle="white";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    let x=Math.random()*canvas.width;
+    let y=0;
+    ctx.moveTo(x,y);
+    while(y<canvas.height){
+        x+=(Math.random()-0.5)*40;
+        y+=Math.random()*50;
+        ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+
+    document.getElementById("camera").classList.add("shake");
+
+    intensity=2.5; // fogo aumenta
+    setTimeout(()=>{
+        intensity=1;
+        document.getElementById("camera").classList.remove("shake");
+    },400);
+}
+
+setInterval(()=>{
+    if(Math.random()>0.65){
+        lightning();
+    }
+},5000);
+
+/* ===== INTRO AUTOMÁTICA COM BOCA SINCRONIZADA ===== */
+const lines=[
+"Quando o céu queimou...",
+"A lua despertou o eclipse...",
+"O fogo vermelho ergueu-se do abismo...",
+"E a escuridão reclamou o mundo..."
+];
+
+const trailerText=document.getElementById("trailerText");
+const mouth=document.getElementById("mouth");
+
+let index=0;
+
+function typeLine(text, callback){
+    let i=0;
+    trailerText.innerText="";
+    trailerText.style.opacity=1;
+
+    function type(){
+        if(i<text.length){
+            trailerText.innerText+=text[i];
+            mouth.classList.add("talking");
+            setTimeout(()=>mouth.classList.remove("talking"),80);
+            i++;
+            setTimeout(type,50);
+        }else{
+            setTimeout(()=>{
+                trailerText.style.opacity=0;
+                callback();
+            },2000);
+        }
+    }
+    type();
+}
+
+function startTrailer(){
+    if(index<lines.length){
+        typeLine(lines[index], ()=>{
+            index++;
+            startTrailer();
+        });
+    }else{
+        document.getElementById("logo").style.opacity=1;
+    }
+}
+
+setTimeout(startTrailer,1500);
+</script>
+
+</body>
+</html>

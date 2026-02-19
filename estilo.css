@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at center, #111, #000);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+/* Fundo animado */
+.background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, #ff3c00, #000, #ff0000);
+    opacity: 0.08;
+    animation: pulse 5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.05; }
+    to { opacity: 0.15; }
+}
+
+/* Layout */
+.container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: space-around;
+    padding: 50px;
+}
+
+/* Área da imagem */
+.image-area {
+    width: 45%;
+    text-align: center;
+}
+
+.image-area img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px #ff0000);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Área de info */
+.info-area {
+    width: 40%;
+}
+
+.game-title {
+    font-size: 38px;
+    font-weight: bold;
+    color: #ff3c00;
+    text-shadow: 0 0 20px #ff0000;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+
+.status {
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+/* Barra */
+.progress-container {
+    width: 100%;
+    height: 20px;
+    background: #111;
+    border: 2px solid #ff3c00;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff3c00, #ff0000);
+    box-shadow: 0 0 15px #ff0000;
+    transition: width 0.2s;
+}
+
+.percent {
+    margin-top: 15px;
+    color: #ff3c00;
+}
+
+/* Partículas */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ff3c00;
+    box-shadow: 0 0 10px #ff0000;
+    animation: rise linear forwards;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+ 
+
+              
+
